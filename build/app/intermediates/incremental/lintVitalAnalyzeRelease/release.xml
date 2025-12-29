@@ -1,0 +1,36 @@
+<variant
+    name="release"
+    package="com.example.sp_manage_system"
+    minSdkVersion="21"
+    targetSdkVersion="35"
+    shrinking="true"
+    mergedManifest="C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\intermediates\merged_manifest\release\AndroidManifest.xml"
+    proguardFiles="C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.1.0;C:\Users\lenovo\Downloads\flutter_windows_3.29.0-stable\flutter\packages\flutter_tools\gradle\flutter_proguard_rules.pro;proguard-rules.pro"
+    partialResultsDir="C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\intermediates\lint_vital_partial_results\release\out"
+    desugaredMethodsFiles="C:\Users\lenovo\.gradle\caches\transforms-3\688a66e9578b935f2174d86fe8437813\transformed\D8BackportedDesugaredMethods.txt">
+  <buildFeatures
+      namespacing="REQUIRED"/>
+  <sourceProviders>
+    <sourceProvider
+        manifests="src\main\AndroidManifest.xml"
+        javaDirectories="src\main\java;src\release\java;src\main\kotlin;src\release\kotlin"
+        resDirectories="src\main\res;src\release\res"
+        assetsDirectories="src\main\assets;src\release\assets"/>
+  </sourceProviders>
+  <testSourceProviders>
+  </testSourceProviders>
+  <testFixturesSourceProviders>
+  </testFixturesSourceProviders>
+  <manifestPlaceholders>
+    <placeholder
+        name="applicationName"
+        value="android.app.Application" />
+  </manifestPlaceholders>
+  <mainArtifact
+      classOutputs="C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\intermediates\javac\release\classes;C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\tmp\kotlin-classes\release;C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\kotlinToolingMetadata;C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\intermediates\compile_and_runtime_not_namespaced_r_class_jar\release\R.jar"
+      applicationId="com.example.sp_manage_system"
+      generatedSourceFolders="C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\generated\ap_generated_sources\release\out"
+      generatedResourceFolders="C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\app\generated\res\resValues\release"
+      desugaredMethodsFiles="C:\Users\lenovo\.gradle\caches\transforms-3\688a66e9578b935f2174d86fe8437813\transformed\D8BackportedDesugaredMethods.txt">
+  </mainArtifact>
+</variant>

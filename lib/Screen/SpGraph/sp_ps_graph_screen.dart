@@ -29,69 +29,76 @@ class SpPsGraphScreen extends StatelessWidget {
         backgroundColor: backGroundColor,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: GetBuilder<SpPsGraphController>(
-          builder: (ctrl) {
-            if (ctrl.statusResponse.status == Status.LOADING) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (ctrl.statusResponse.status == Status.ERROR) {
-              return Center(
-                child: Text(
-                  ctrl.statusResponse.message ?? "Failed to load data",
-                  style: TextStyle(color: Colors.red.shade600),
-                ),
-              );
-            } else {
-              return Column(
+  padding: const EdgeInsets.all(16),
+  child: GetBuilder<SpPsGraphController>(
+    builder: (ctrl) {
+      if (ctrl.statusResponse.status == Status.LOADING) {
+        return const Center(child: CircularProgressIndicator());
+      } else if (ctrl.statusResponse.status == Status.ERROR) {
+        return Center(
+          child: Text(
+            ctrl.statusResponse.message ?? "Failed to load data",
+            style: TextStyle(color: Colors.red.shade600),
+          ),
+        );
+      } else {
+        return SingleChildScrollView(   // 🔹 Make it scrollable
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 🔽 Toggle between Pie/Bar
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  // 🔽 Toggle between Pie/Bar
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      const Text("पाय"),
-                      Switch(
-                        value: ctrl.showBarChart,
-                        onChanged: ctrl.toggleChart,
-                      ),
-                      const Text("बार"),
-                    ],
+                  const Text("पाय"),
+                  Switch(
+                    value: ctrl.showBarChart,
+                    onChanged: ctrl.toggleChart,
                   ),
-                  const SizedBox(height: 20),
-
-                  // 🔹 Graph Card
-                  SizedBox(
-                    height: 450,
-                    child: Card(
-                      elevation: 4,
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: ctrl.showBarChart
-                            ? _buildBarChart(ctrl)
-                            : _buildPieChart(ctrl),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // 🔹 Legend
-                  Wrap(
-                    alignment: WrapAlignment.start,
-                    spacing: 20,
-                    runSpacing: 8,
-                    children: [
-                      _buildLegendItem(Colors.orange, "नियुक्त", ctrl.assigned.value),
-                      _buildLegendItem(Colors.blue, "भेट निश्चित", ctrl.visitTimeFixed.value),
-                      _buildLegendItem(Colors.green, "पूर्ण", ctrl.closed.value),
-                      _buildLegendItem(Colors.redAccent, "चालू", ctrl.open.value),
-                      
-                    ],
-                  ),
+                  const Text("बार"),
                 ],
-              );
-            }
-          },
-        ),
-      ),
+              ),
+              const SizedBox(height: 20),
+
+              // 🔹 Graph Card
+              SizedBox(
+                height: 600,
+                child: Card(
+                  elevation: 4,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: ctrl.showBarChart
+                        ? _buildBarChart(ctrl)
+                        : _buildPieChart(ctrl),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // 🔹 Legend
+              Wrap(
+                alignment: WrapAlignment.center,
+                //crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: 20,
+                runSpacing: 8,
+                children: [
+                  _buildLegendItem(Colors.orange, "नियुक्त", ctrl.assigned.value),
+                  _buildLegendItem(Colors.blue, "भेट निश्चित", ctrl.visitTimeFixed.value),
+                  _buildLegendItem(Colors.green, "पूर्ण", ctrl.closed.value),
+                  _buildLegendItem(Colors.redAccent, "चालू", ctrl.open.value),
+                  
+                ],
+              ),
+              const SizedBox(height: 30),
+            ],
+          ),
+        );
+      }
+    },
+  ),
+),
+
     );
   }
 
@@ -114,7 +121,6 @@ class SpPsGraphScreen extends StatelessWidget {
           _barGroup(1, ctrl.visitTimeFixed.value, Colors.blue),
           _barGroup(2, ctrl.closed.value, Colors.green),
           _barGroup(3, ctrl.open.value, Colors.redAccent),
-          _barGroup(4, ctrl.visitDone.value, Colors.purple),
         ],
         titlesData: FlTitlesData(
           leftTitles: AxisTitles(
@@ -135,10 +141,38 @@ class SpPsGraphScreen extends StatelessWidget {
               showTitles: true,
               getTitlesWidget: (value, meta) {
                 switch (value.toInt()) {
-                  case 0: return const Text("नियुक्त");
-                  case 1: return const Text("भेट निश्चित");
-                  case 2: return const Text("पूर्ण");
-                  case 3: return const Text("चालू");
+                  case 0: 
+                    return const Text(
+                      "नियुक्त",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    );
+                  case 1: 
+                    return const Text(
+                      "भेट निश्चित",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    );
+                  case 2: 
+                    return const Text(
+                      "पूर्ण",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    );
+                  case 3: 
+                    return const Text(
+                      "चालू",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    );
                 }
                 return const Text("");
               },
@@ -181,7 +215,6 @@ class SpPsGraphScreen extends StatelessWidget {
           _pieSection(ctrl.visitTimeFixed.value, Colors.blue, "भेट निश्चित"),
           _pieSection(ctrl.closed.value, Colors.green, "पूर्ण"),
           _pieSection(ctrl.open.value, Colors.redAccent, "चालू"),
-          _pieSection(ctrl.visitDone.value, Colors.purple, "भेट झाली"),
         ],
         centerSpaceRadius: 40,
         sectionsSpace: 2,

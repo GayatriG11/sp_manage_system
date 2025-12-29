@@ -36,6 +36,7 @@ class APIService {
         final result = await http.put(
           Uri.parse(url),
           body: body,
+        
         );
         log("resp${result.body}");
 
@@ -112,4 +113,6 @@ class APIService {
         throw FetchDataException('Internal Server Error');
     }
   }
+
+  authenticatedPost(String piStatusCount, Map<String, String> map, String sessionId) {}
 }

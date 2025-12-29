@@ -1,0 +1,7 @@
+# C/C++ build system timings
+generate_cxx_metadata
+  [gap of 67ms]
+  create-invalidation-state 84ms
+  [gap of 64ms]
+generate_cxx_metadata completed in 215ms
+

@@ -24,6 +24,13 @@ class ApiRouts {
   static String closeFormList = '$baseUrl/get/close/records';
   static String reopenForm = '$baseUrl/reopen/form';
   static String getAllOfficers = '$baseUrl/api/officers';
+  /// NEW PI OFFICER API
+  static String piStatusCount = '$baseUrl/api/pi/status_counts';
+
+  static String getVisitorByWhatsapp = '$baseUrl/get/visitor/by_whatsapp';
+  static String visitorForm = '$baseUrl/visitor/form';
+
+  static String downloadVisitorReport = '$baseUrl/visitor/report/download';
 
   static const String visitFormList = '/visitFormList';
   

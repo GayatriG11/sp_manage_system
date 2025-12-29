@@ -37,7 +37,7 @@ class SpReopenFormScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              _buildReadOnlyField("क्रमांक", data["sequence_number"]),
+              _buildReadOnlyField("भेट क्रमांक", data["sequence_number"]),
               _buildReadOnlyField("अर्जदाराचे नाव", data["name"]),
               _buildReadOnlyField("सध्याचा पत्ता", data["current_address"]),
               _buildReadOnlyField("मोबाईल नंबर (SMS)", data["sms_number"]),
@@ -47,11 +47,11 @@ class SpReopenFormScreen extends StatelessWidget {
               _buildReadOnlyField("संबंधित पोलिस स्टेशन", data["police_station_id_name"]),
               _buildReadOnlyField("नियुक्तीची तारीख", data["appointment_date"]),
               _buildReadOnlyField("नियुक्तीची वेळ", data["time_slot"]),
-              _buildReadOnlyField("ई-ऑफिस", data["e_office"]),
+              _buildReadOnlyField("ई-ऑफिस क्रमांक", data["e_office"]),
               _buildReadOnlyField("समान कारणाने भेट दिली का?", data["visit_same_reason"]),
               _buildReadOnlyField("नियुक्त अधिकारी नाव", data["officer_name"]),
               _buildReadOnlyField("SP अभिप्राय", data["feedback"]),
-              _buildReadOnlyField("भेटीची तारीख निश्चित?", data["date_fixed"]),
+              _buildReadOnlyField("तक्रारदाराशी भेटीची तारीख निश्चित केली आहे का?", data["date_fixed"]),
               _buildReadOnlyField("PI अभिप्राय", data["pi_feedback"]),
               _buildReadOnlyField("स्थिती", data["status"]),
 

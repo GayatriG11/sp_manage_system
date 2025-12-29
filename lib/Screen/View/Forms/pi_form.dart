@@ -36,6 +36,7 @@ class PiFormScreen extends StatelessWidget {
           child: Column(
             children: [
               _buildReadOnlyField("अर्जदाराचे नाव", data["name"]),
+              _buildReadOnlyField("भेट क्रमांक:", data["sequence_number"]),
               _buildReadOnlyField("सध्याचा पत्ता", data["current_address"]),
               _buildReadOnlyField("मोबाईल नंबर (SMS)", data["sms_number"]),
               _buildReadOnlyField(

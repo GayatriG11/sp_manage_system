@@ -1,0 +1,795 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.sp_manage_system"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="35" />
+10    <!--
+11         Required to query activities that can process text, see:
+12         https://developer.android.com/training/package-visibility and
+13         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+14
+15         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin.
+16    -->
+17    <queries>
+17-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:39:5-44:15
+18        <intent>
+18-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:40:9-43:18
+19            <action android:name="android.intent.action.PROCESS_TEXT" />
+19-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:41:13-72
+19-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:41:21-70
+20
+21            <data android:mimeType="text/plain" />
+21-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:42:13-50
+21-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:42:19-48
+22        </intent>
+23    </queries>
+24    <!-- Create a unique permission for your app and use it so only your app can receive your OneSignal messages. -->
+25    <permission
+25-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:8:5-10:47
+26        android:name="com.example.sp_manage_system.permission.C2D_MESSAGE"
+26-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:9:9-63
+27        android:protectionLevel="signature" />
+27-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:10:9-44
+28
+29    <uses-permission android:name="com.example.sp_manage_system.permission.C2D_MESSAGE" /> <!-- Required runtime permission to display notifications on Android 13 -->
+29-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:12:5-79
+29-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:12:22-76
+30    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> <!-- Required, makes sure notifications are delivered on time. -->
+30-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:15:5-77
+30-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:15:22-74
+31    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- c2dm RECEIVE are basic requirements for push messages through Google's FCM -->
+31-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:16:5-68
+31-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:16:22-65
+32    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+32-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:17:5-82
+32-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:17:22-79
+33    <!--
+34 Required so the device vibrates on receiving a push notification.
+35         Vibration settings of the device still apply.
+36    -->
+37    <uses-permission android:name="android.permission.VIBRATE" />
+37-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:22:5-66
+37-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:22:22-63
+38    <!--
+39 Use to restore notifications the user hasn't interacted with.
+40     They could be missed notifications if the user reboots their device if this isn't in place.
+41    -->
+42    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" /> <!-- START: ShortcutBadger -->
+42-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:27:5-81
+42-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:27:22-78
+43    <!-- Samsung -->
+44    <uses-permission android:name="com.sec.android.provider.badge.permission.READ" />
+44-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:29:5-86
+44-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:29:22-83
+45    <uses-permission android:name="com.sec.android.provider.badge.permission.WRITE" /> <!-- HTC -->
+45-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:30:5-87
+45-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:30:22-84
+46    <uses-permission android:name="com.htc.launcher.permission.READ_SETTINGS" />
+46-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:31:5-81
+46-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:31:22-78
+47    <uses-permission android:name="com.htc.launcher.permission.UPDATE_SHORTCUT" /> <!-- Sony -->
+47-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:32:5-83
+47-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:32:22-80
+48    <uses-permission android:name="com.sonyericsson.home.permission.BROADCAST_BADGE" />
+48-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:33:5-88
+48-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:33:22-85
+49    <uses-permission android:name="com.sonymobile.home.permission.PROVIDER_INSERT_BADGE" /> <!-- Apex -->
+49-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:34:5-92
+49-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:34:22-89
+50    <uses-permission android:name="com.anddoes.launcher.permission.UPDATE_COUNT" /> <!-- Solid -->
+50-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:35:5-84
+50-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:35:22-81
+51    <uses-permission android:name="com.majeur.launcher.permission.UPDATE_BADGE" /> <!-- Huawei -->
+51-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:36:5-83
+51-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:36:22-80
+52    <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE" />
+52-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:37:5-91
+52-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:37:22-88
+53    <uses-permission android:name="com.huawei.android.launcher.permission.READ_SETTINGS" />
+53-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:38:5-92
+53-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:38:22-89
+54    <uses-permission android:name="com.huawei.android.launcher.permission.WRITE_SETTINGS" /> <!-- ZUK -->
+54-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:39:5-93
+54-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:39:22-90
+55    <uses-permission android:name="android.permission.READ_APP_BADGE" /> <!-- OPPO -->
+55-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:40:5-73
+55-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:40:22-70
+56    <uses-permission android:name="com.oppo.launcher.permission.READ_SETTINGS" />
+56-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:41:5-82
+56-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:41:22-79
+57    <uses-permission android:name="com.oppo.launcher.permission.WRITE_SETTINGS" /> <!-- EvMe -->
+57-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:42:5-83
+57-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:42:22-80
+58    <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ" />
+58-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:43:5-88
+58-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:43:22-85
+59    <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE" /> <!-- Required so the device can access the internet. -->
+59-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:44:5-89
+59-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:44:22-86
+60    <uses-permission android:name="android.permission.INTERNET" />
+60-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:7:5-67
+60-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:7:22-64
+61    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+61-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:8:5-79
+61-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:8:22-76
+62    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+62-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:26:5-77
+62-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:26:22-74
+63
+64    <permission
+64-->[androidx.core:core:1.13.1] C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+65        android:name="com.example.sp_manage_system.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+65-->[androidx.core:core:1.13.1] C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+66        android:protectionLevel="signature" />
+66-->[androidx.core:core:1.13.1] C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+67
+68    <uses-permission android:name="com.example.sp_manage_system.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+68-->[androidx.core:core:1.13.1] C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+68-->[androidx.core:core:1.13.1] C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+69
+70    <application
+71        android:name="android.app.Application"
+71-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:4:9-42
+72        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+72-->[androidx.core:core:1.13.1] C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+73        android:extractNativeLibs="true"
+74        android:icon="@mipmap/ic_launcher"
+74-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:5:9-43
+75        android:label="sp_manage_system" >
+75-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:3:9-41
+76        <activity
+76-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:6:9-27:20
+77            android:name="com.example.sp_manage_system.MainActivity"
+77-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:7:13-41
+78            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+78-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:12:13-163
+79            android:exported="true"
+79-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:8:13-36
+80            android:hardwareAccelerated="true"
+80-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:13:13-47
+81            android:launchMode="singleTop"
+81-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:9:13-43
+82            android:taskAffinity=""
+82-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:10:13-36
+83            android:theme="@style/LaunchTheme"
+83-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:11:13-47
+84            android:windowSoftInputMode="adjustResize" >
+84-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:14:13-55
+85
+86            <!--
+87                 Specifies an Android theme to apply to this Activity as soon as
+88                 the Android process has started. This theme is visible to the user
+89                 while the Flutter UI initializes. After that, this theme continues
+90                 to determine the Window background behind the Flutter UI.
+91            -->
+92            <meta-data
+92-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:19:13-22:17
+93                android:name="io.flutter.embedding.android.NormalTheme"
+93-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:20:15-70
+94                android:resource="@style/NormalTheme" />
+94-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:21:15-52
+95
+96            <intent-filter>
+96-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:23:13-26:29
+97                <action android:name="android.intent.action.MAIN" />
+97-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:24:17-68
+97-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:24:25-66
+98
+99                <category android:name="android.intent.category.LAUNCHER" />
+99-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:25:17-76
+99-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:25:27-74
+100            </intent-filter>
+101        </activity>
+102        <!--
+103             Don't delete the meta-data below.
+104             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java
+105        -->
+106        <meta-data
+106-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:30:9-32:33
+107            android:name="flutterEmbedding"
+107-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:31:13-44
+108            android:value="2" />
+108-->C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\android\app\src\main\AndroidManifest.xml:32:13-30
+109
+110        <provider
+110-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:9:9-17:20
+111            android:name="io.flutter.plugins.imagepicker.ImagePickerFileProvider"
+111-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:10:13-82
+112            android:authorities="com.example.sp_manage_system.flutter.image_provider"
+112-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:11:13-74
+113            android:exported="false"
+113-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:12:13-37
+114            android:grantUriPermissions="true" >
+114-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:13:13-47
+115            <meta-data
+115-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:14:13-16:75
+116                android:name="android.support.FILE_PROVIDER_PATHS"
+116-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:15:17-67
+117                android:resource="@xml/flutter_image_picker_file_paths" />
+117-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:16:17-72
+118        </provider> <!-- Trigger Google Play services to install the backported photo picker module. -->
+119        <service
+119-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:19:9-31:19
+120            android:name="com.google.android.gms.metadata.ModuleDependencies"
+120-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:20:13-78
+121            android:enabled="false"
+121-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:21:13-36
+122            android:exported="false" >
+122-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:22:13-37
+123            <intent-filter>
+123-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:24:13-26:29
+124                <action android:name="com.google.android.gms.metadata.MODULE_DEPENDENCIES" />
+124-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:25:17-94
+124-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:25:25-91
+125            </intent-filter>
+126
+127            <meta-data
+127-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:28:13-30:36
+128                android:name="photopicker_activity:0:required"
+128-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:29:17-63
+129                android:value="" />
+129-->[:image_picker_android] C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\image_picker_android\intermediates\merged_manifest\release\AndroidManifest.xml:30:17-33
+130        </service>
+131
+132        <receiver
+132-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:47:9-58:20
+133            android:name="com.onesignal.notifications.receivers.FCMBroadcastReceiver"
+133-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:48:13-86
+134            android:exported="true"
+134-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:49:13-36
+135            android:permission="com.google.android.c2dm.permission.SEND" >
+135-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:50:13-73
+136
+137            <!-- High priority so OneSignal payloads can be filtered from other FCM receivers -->
+138            <intent-filter android:priority="999" >
+138-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:53:13-57:29
+138-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:53:28-50
+139                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+139-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:54:17-81
+139-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:54:25-78
+140
+141                <category android:name="com.example.sp_manage_system" />
+141-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:56:17-61
+141-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:56:27-58
+142            </intent-filter>
+143        </receiver>
+144
+145        <service
+145-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:60:9-66:19
+146            android:name="com.onesignal.notifications.services.HmsMessageServiceOneSignal"
+146-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:61:13-91
+147            android:exported="false" >
+147-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:62:13-37
+148            <intent-filter>
+148-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:63:13-65:29
+149                <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
+149-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:64:17-81
+149-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:64:25-78
+150            </intent-filter>
+151        </service> <!-- CAUTION: OneSignal backend includes the activity name in the payload, modifying the name without sync may result in notification click not firing -->
+152        <activity
+152-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:67:9-75:20
+153            android:name="com.onesignal.NotificationOpenedActivityHMS"
+153-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:68:13-71
+154            android:exported="true"
+154-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:69:13-36
+155            android:noHistory="true"
+155-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:70:13-37
+156            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+156-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:71:13-72
+157            <intent-filter>
+157-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:72:13-74:29
+158                <action android:name="android.intent.action.VIEW" />
+158-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:73:17-69
+158-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:73:25-66
+159            </intent-filter>
+160        </activity>
+161
+162        <receiver
+162-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:77:9-79:39
+163            android:name="com.onesignal.notifications.receivers.NotificationDismissReceiver"
+163-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:78:13-93
+164            android:exported="true" />
+164-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:79:13-36
+165        <receiver
+165-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:80:9-87:20
+166            android:name="com.onesignal.notifications.receivers.BootUpReceiver"
+166-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:81:13-80
+167            android:exported="true" >
+167-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:82:13-36
+168            <intent-filter>
+168-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:83:13-86:29
+169                <action android:name="android.intent.action.BOOT_COMPLETED" />
+169-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:84:17-79
+169-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:84:25-76
+170                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+170-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:85:17-82
+170-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:85:25-79
+171            </intent-filter>
+172        </receiver>
+173        <receiver
+173-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:88:9-94:20
+174            android:name="com.onesignal.notifications.receivers.UpgradeReceiver"
+174-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:89:13-81
+175            android:exported="true" >
+175-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:90:13-36
+176            <intent-filter>
+176-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:91:13-93:29
+177                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+177-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:92:17-84
+177-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:92:25-81
+178            </intent-filter>
+179        </receiver>
+180
+181        <activity
+181-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:96:9-102:75
+182            android:name="com.onesignal.notifications.activities.NotificationOpenedActivity"
+182-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:97:13-93
+183            android:excludeFromRecents="true"
+183-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:98:13-46
+184            android:exported="true"
+184-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:99:13-36
+185            android:noHistory="true"
+185-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:100:13-37
+186            android:taskAffinity=""
+186-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:101:13-36
+187            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+187-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:102:13-72
+188        <activity
+188-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:103:9-108:75
+189            android:name="com.onesignal.notifications.activities.NotificationOpenedActivityAndroid22AndOlder"
+189-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:104:13-110
+190            android:excludeFromRecents="true"
+190-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:105:13-46
+191            android:exported="true"
+191-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:106:13-36
+192            android:noHistory="true"
+192-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:107:13-37
+193            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+193-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:108:13-72
+194
+195        <service
+195-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:11:9-14:72
+196            android:name="com.onesignal.core.services.SyncJobService"
+196-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:12:13-70
+197            android:exported="false"
+197-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:13:13-37
+198            android:permission="android.permission.BIND_JOB_SERVICE" />
+198-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:14:13-69
+199
+200        <activity
+200-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:16:9-19:75
+201            android:name="com.onesignal.core.activities.PermissionsActivity"
+201-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:17:13-77
+202            android:exported="false"
+202-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:18:13-37
+203            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+203-->[com.onesignal:core:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\AndroidManifest.xml:19:13-72
+204
+205        <receiver
+205-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:29:9-40:20
+206            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+206-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:30:13-78
+207            android:exported="true"
+207-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:31:13-36
+208            android:permission="com.google.android.c2dm.permission.SEND" >
+208-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:32:13-73
+209            <intent-filter>
+209-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:33:13-35:29
+210                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+210-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:54:17-81
+210-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:54:25-78
+211            </intent-filter>
+212
+213            <meta-data
+213-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:37:13-39:40
+214                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+214-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:38:17-92
+215                android:value="true" />
+215-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:39:17-37
+216        </receiver>
+217        <!--
+218             FirebaseMessagingService performs security checks at runtime,
+219             but set to not exported to explicitly avoid allowing another app to call it.
+220        -->
+221        <service
+221-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:46:9-53:19
+222            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+222-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:47:13-82
+223            android:directBootAware="true"
+223-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:48:13-43
+224            android:exported="false" >
+224-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:49:13-37
+225            <intent-filter android:priority="-500" >
+225-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:50:13-52:29
+225-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:50:28-51
+226                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+226-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:51:17-78
+226-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:51:25-75
+227            </intent-filter>
+228        </service>
+229        <service
+229-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:54:9-63:19
+230            android:name="com.google.firebase.components.ComponentDiscoveryService"
+230-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:55:13-84
+231            android:directBootAware="true"
+231-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:32:13-43
+232            android:exported="false" >
+232-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:56:13-37
+233            <meta-data
+233-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:57:13-59:85
+234                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+234-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:58:17-122
+235                android:value="com.google.firebase.components.ComponentRegistrar" />
+235-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:59:17-82
+236            <meta-data
+236-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:60:13-62:85
+237                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+237-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:61:17-119
+238                android:value="com.google.firebase.components.ComponentRegistrar" />
+238-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:62:17-82
+239            <meta-data
+239-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\6eaf4afab6db8a78a0270062261c5cc5\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:15:13-17:85
+240                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+240-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\6eaf4afab6db8a78a0270062261c5cc5\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:16:17-130
+241                android:value="com.google.firebase.components.ComponentRegistrar" />
+241-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\6eaf4afab6db8a78a0270062261c5cc5\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:17:17-82
+242            <meta-data
+242-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\6eaf4afab6db8a78a0270062261c5cc5\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:18:13-20:85
+243                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+243-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\6eaf4afab6db8a78a0270062261c5cc5\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:19:17-127
+244                android:value="com.google.firebase.components.ComponentRegistrar" />
+244-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\6eaf4afab6db8a78a0270062261c5cc5\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:20:17-82
+245            <meta-data
+245-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\8452ff678424a83d636163bc693d9f63\transformed\jetified-firebase-common-ktx-20.4.2\AndroidManifest.xml:12:13-14:85
+246                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+246-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\8452ff678424a83d636163bc693d9f63\transformed\jetified-firebase-common-ktx-20.4.2\AndroidManifest.xml:13:17-116
+247                android:value="com.google.firebase.components.ComponentRegistrar" />
+247-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\8452ff678424a83d636163bc693d9f63\transformed\jetified-firebase-common-ktx-20.4.2\AndroidManifest.xml:14:17-82
+248            <meta-data
+248-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:35:13-37:85
+249                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+249-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:36:17-109
+250                android:value="com.google.firebase.components.ComponentRegistrar" />
+250-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:37:17-82
+251            <meta-data
+251-->[com.google.firebase:firebase-datatransport:18.1.7] C:\Users\lenovo\.gradle\caches\transforms-3\682bbb233b67edeb603a98d9978035e1\transformed\jetified-firebase-datatransport-18.1.7\AndroidManifest.xml:27:13-29:85
+252                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+252-->[com.google.firebase:firebase-datatransport:18.1.7] C:\Users\lenovo\.gradle\caches\transforms-3\682bbb233b67edeb603a98d9978035e1\transformed\jetified-firebase-datatransport-18.1.7\AndroidManifest.xml:28:17-115
+253                android:value="com.google.firebase.components.ComponentRegistrar" />
+253-->[com.google.firebase:firebase-datatransport:18.1.7] C:\Users\lenovo\.gradle\caches\transforms-3\682bbb233b67edeb603a98d9978035e1\transformed\jetified-firebase-datatransport-18.1.7\AndroidManifest.xml:29:17-82
+254        </service>
+255
+256        <activity
+256-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\lenovo\.gradle\caches\transforms-3\f1442add002d5a9d4bb5196999005872\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
+257            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+257-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\lenovo\.gradle\caches\transforms-3\f1442add002d5a9d4bb5196999005872\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+258            android:exported="false"
+258-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\lenovo\.gradle\caches\transforms-3\f1442add002d5a9d4bb5196999005872\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:22:19-43
+259            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+259-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\lenovo\.gradle\caches\transforms-3\f1442add002d5a9d4bb5196999005872\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+260
+261        <provider
+261-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:23:9-28:39
+262            android:name="com.google.firebase.provider.FirebaseInitProvider"
+262-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:24:13-77
+263            android:authorities="com.example.sp_manage_system.firebaseinitprovider"
+263-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:25:13-72
+264            android:directBootAware="true"
+264-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:26:13-43
+265            android:exported="false"
+265-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:27:13-37
+266            android:initOrder="100" />
+266-->[com.google.firebase:firebase-common:20.4.2] C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:28:13-36
+267
+268        <uses-library
+268-->[androidx.window:window:1.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\AndroidManifest.xml:23:9-25:40
+269            android:name="androidx.window.extensions"
+269-->[androidx.window:window:1.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\AndroidManifest.xml:24:13-54
+270            android:required="false" />
+270-->[androidx.window:window:1.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\AndroidManifest.xml:25:13-37
+271        <uses-library
+271-->[androidx.window:window:1.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\AndroidManifest.xml:26:9-28:40
+272            android:name="androidx.window.sidecar"
+272-->[androidx.window:window:1.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\AndroidManifest.xml:27:13-51
+273            android:required="false" />
+273-->[androidx.window:window:1.2.0] C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\AndroidManifest.xml:28:13-37
+274
+275        <provider
+275-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:29:9-37:20
+276            android:name="androidx.startup.InitializationProvider"
+276-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:30:13-67
+277            android:authorities="com.example.sp_manage_system.androidx-startup"
+277-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:31:13-68
+278            android:exported="false" >
+278-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:32:13-37
+279            <meta-data
+279-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:34:13-36:52
+280                android:name="androidx.work.WorkManagerInitializer"
+280-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:35:17-68
+281                android:value="androidx.startup" />
+281-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:36:17-49
+282            <meta-data
+282-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\lenovo\.gradle\caches\transforms-3\331acd64c22355f3a3e2ed15917ae44e\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+283                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+283-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\lenovo\.gradle\caches\transforms-3\331acd64c22355f3a3e2ed15917ae44e\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+284                android:value="androidx.startup" />
+284-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\lenovo\.gradle\caches\transforms-3\331acd64c22355f3a3e2ed15917ae44e\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+285            <meta-data
+285-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+286                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+286-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+287                android:value="androidx.startup" />
+287-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+288        </provider>
+289
+290        <service
+290-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:39:9-45:35
+291            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+291-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:40:13-88
+292            android:directBootAware="false"
+292-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:41:13-44
+293            android:enabled="@bool/enable_system_alarm_service_default"
+293-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:42:13-72
+294            android:exported="false" />
+294-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:43:13-37
+295        <service
+295-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:46:9-52:35
+296            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+296-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:47:13-84
+297            android:directBootAware="false"
+297-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:48:13-44
+298            android:enabled="@bool/enable_system_job_service_default"
+298-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:49:13-70
+299            android:exported="true"
+299-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:50:13-36
+300            android:permission="android.permission.BIND_JOB_SERVICE" />
+300-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:51:13-69
+301        <service
+301-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:53:9-59:35
+302            android:name="androidx.work.impl.foreground.SystemForegroundService"
+302-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:54:13-81
+303            android:directBootAware="false"
+303-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:55:13-44
+304            android:enabled="@bool/enable_system_foreground_service_default"
+304-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:56:13-77
+305            android:exported="false" />
+305-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:57:13-37
+306
+307        <receiver
+307-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:61:9-66:35
+308            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+308-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:62:13-88
+309            android:directBootAware="false"
+309-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:63:13-44
+310            android:enabled="true"
+310-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:64:13-35
+311            android:exported="false" />
+311-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:65:13-37
+312        <receiver
+312-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:67:9-77:20
+313            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+313-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:68:13-106
+314            android:directBootAware="false"
+314-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:69:13-44
+315            android:enabled="false"
+315-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:70:13-36
+316            android:exported="false" >
+316-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:71:13-37
+317            <intent-filter>
+317-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:73:13-76:29
+318                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+318-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:74:17-87
+318-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:74:25-84
+319                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+319-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:75:17-90
+319-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:75:25-87
+320            </intent-filter>
+321        </receiver>
+322        <receiver
+322-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:78:9-88:20
+323            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+323-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:79:13-104
+324            android:directBootAware="false"
+324-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:80:13-44
+325            android:enabled="false"
+325-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:81:13-36
+326            android:exported="false" >
+326-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:82:13-37
+327            <intent-filter>
+327-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:84:13-87:29
+328                <action android:name="android.intent.action.BATTERY_OKAY" />
+328-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:85:17-77
+328-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:85:25-74
+329                <action android:name="android.intent.action.BATTERY_LOW" />
+329-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:86:17-76
+329-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:86:25-73
+330            </intent-filter>
+331        </receiver>
+332        <receiver
+332-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:89:9-99:20
+333            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+333-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:90:13-104
+334            android:directBootAware="false"
+334-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:91:13-44
+335            android:enabled="false"
+335-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:92:13-36
+336            android:exported="false" >
+336-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:93:13-37
+337            <intent-filter>
+337-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:95:13-98:29
+338                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+338-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:96:17-83
+338-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:96:25-80
+339                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+339-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:97:17-82
+339-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:97:25-79
+340            </intent-filter>
+341        </receiver>
+342        <receiver
+342-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:100:9-109:20
+343            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+343-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:101:13-103
+344            android:directBootAware="false"
+344-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:102:13-44
+345            android:enabled="false"
+345-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:103:13-36
+346            android:exported="false" >
+346-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:104:13-37
+347            <intent-filter>
+347-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:106:13-108:29
+348                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+348-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:107:17-79
+348-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:107:25-76
+349            </intent-filter>
+350        </receiver>
+351        <receiver
+351-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:110:9-121:20
+352            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+352-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:111:13-88
+353            android:directBootAware="false"
+353-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:112:13-44
+354            android:enabled="false"
+354-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:113:13-36
+355            android:exported="false" >
+355-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:114:13-37
+356            <intent-filter>
+356-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:116:13-120:29
+357                <action android:name="android.intent.action.BOOT_COMPLETED" />
+357-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:84:17-79
+357-->[com.onesignal:notifications:5.1.35] C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\AndroidManifest.xml:84:25-76
+358                <action android:name="android.intent.action.TIME_SET" />
+358-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:118:17-73
+358-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:118:25-70
+359                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+359-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:119:17-81
+359-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:119:25-78
+360            </intent-filter>
+361        </receiver>
+362        <receiver
+362-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:122:9-131:20
+363            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+363-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:123:13-99
+364            android:directBootAware="false"
+364-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:124:13-44
+365            android:enabled="@bool/enable_system_alarm_service_default"
+365-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:125:13-72
+366            android:exported="false" >
+366-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:126:13-37
+367            <intent-filter>
+367-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:128:13-130:29
+368                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+368-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:129:17-98
+368-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:129:25-95
+369            </intent-filter>
+370        </receiver>
+371        <receiver
+371-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:132:9-142:20
+372            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+372-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:133:13-78
+373            android:directBootAware="false"
+373-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:134:13-44
+374            android:enabled="true"
+374-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:135:13-35
+375            android:exported="true"
+375-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:136:13-36
+376            android:permission="android.permission.DUMP" >
+376-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:137:13-57
+377            <intent-filter>
+377-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:139:13-141:29
+378                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+378-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:140:17-88
+378-->[androidx.work:work-runtime:2.8.1] C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\AndroidManifest.xml:140:25-85
+379            </intent-filter>
+380        </receiver>
+381
+382        <meta-data
+382-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\lenovo\.gradle\caches\transforms-3\ae7300fe7ffa1298aa0a227d3be7e440\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+383            android:name="com.google.android.gms.version"
+383-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\lenovo\.gradle\caches\transforms-3\ae7300fe7ffa1298aa0a227d3be7e440\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+384            android:value="@integer/google_play_services_version" />
+384-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\lenovo\.gradle\caches\transforms-3\ae7300fe7ffa1298aa0a227d3be7e440\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+385
+386        <service
+386-->[androidx.room:room-runtime:2.5.0] C:\Users\lenovo\.gradle\caches\transforms-3\c0ea839e5565e7933cc8976067c3185e\transformed\room-runtime-2.5.0\AndroidManifest.xml:24:9-28:63
+387            android:name="androidx.room.MultiInstanceInvalidationService"
+387-->[androidx.room:room-runtime:2.5.0] C:\Users\lenovo\.gradle\caches\transforms-3\c0ea839e5565e7933cc8976067c3185e\transformed\room-runtime-2.5.0\AndroidManifest.xml:25:13-74
+388            android:directBootAware="true"
+388-->[androidx.room:room-runtime:2.5.0] C:\Users\lenovo\.gradle\caches\transforms-3\c0ea839e5565e7933cc8976067c3185e\transformed\room-runtime-2.5.0\AndroidManifest.xml:26:13-43
+389            android:exported="false" />
+389-->[androidx.room:room-runtime:2.5.0] C:\Users\lenovo\.gradle\caches\transforms-3\c0ea839e5565e7933cc8976067c3185e\transformed\room-runtime-2.5.0\AndroidManifest.xml:27:13-37
+390
+391        <receiver
+391-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+392            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+392-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+393            android:directBootAware="false"
+393-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+394            android:enabled="true"
+394-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+395            android:exported="true"
+395-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+396            android:permission="android.permission.DUMP" >
+396-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+397            <intent-filter>
+397-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+398                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+398-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+398-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+399            </intent-filter>
+400            <intent-filter>
+400-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+401                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+401-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+401-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+402            </intent-filter>
+403            <intent-filter>
+403-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+404                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+404-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+404-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+405            </intent-filter>
+406            <intent-filter>
+406-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+407                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+407-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+407-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+408            </intent-filter>
+409        </receiver>
+410
+411        <service
+411-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\e1d3258f41f55132ad42aa671780a31a\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+412            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+412-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\e1d3258f41f55132ad42aa671780a31a\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+413            android:exported="false" >
+413-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\e1d3258f41f55132ad42aa671780a31a\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+414            <meta-data
+414-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\e1d3258f41f55132ad42aa671780a31a\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+415                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+415-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\e1d3258f41f55132ad42aa671780a31a\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+416                android:value="cct" />
+416-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\e1d3258f41f55132ad42aa671780a31a\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+417        </service>
+418        <service
+418-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+419            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+419-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+420            android:exported="false"
+420-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+421            android:permission="android.permission.BIND_JOB_SERVICE" >
+421-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+422        </service>
+423
+424        <receiver
+424-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+425            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+425-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+426            android:exported="false" />
+426-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\lenovo\.gradle\caches\transforms-3\9146ffde53343a9d90f39122f7d01711\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+427    </application>
+428
+429</manifest>

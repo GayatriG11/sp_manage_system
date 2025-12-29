@@ -119,12 +119,14 @@ class VisitFormListScreen extends StatelessWidget {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Text("भेट क्रमांक: ${visitor["sequence_number"] ?? "-"}"),
                           Text(
                               "पोलिस स्टेशन: ${visitor["police_station_name"] ?? "-"}"),
                           Text(
                               "अधिकारी: ${visitor["officer_to_meet_name"] ?? "-"}"),
                           Text("स्थिती: ${visitor["status"] ?? "-"}"),
                           Text("दिनांक: ${visitor["date"] ?? "-"}"),
+                          
                         ],
                       ),
                       onTap: () {

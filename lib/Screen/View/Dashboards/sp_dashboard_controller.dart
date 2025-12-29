@@ -30,7 +30,7 @@ class SPDashboardController extends GetxController {
       StatusCountResponseModel? response = await ProjectRepo().getStatusCount(policeStationId: 0);
 
       if (response != null && response.status.toLowerCase() == 'success') {
-        statusCounts = response.data;
+        statusCounts = response.counts.map((key, value) => MapEntry(key, value as int));
       } else {
         statusCounts = {};
         errorSnackBar("Failed", response?.message ?? "Unable to fetch counts");

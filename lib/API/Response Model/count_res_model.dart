@@ -8,32 +8,45 @@ String statusCountResponseModelToJson(StatusCountResponseModel data) =>
 
 class StatusCountResponseModel {
   final String status;
-  final Map<String, int> data;
   final String? message;
+  final Map<String, dynamic> counts;
 
   StatusCountResponseModel({
     required this.status,
-    required this.data,
     this.message,
+    required this.counts,
   });
 
   factory StatusCountResponseModel.fromJson(Map<String, dynamic> json) {
+    // Accept both "counts" and "data" keys from API
+    final raw = json['counts'] ?? json['data'] ?? {};
+
+    Map<String, dynamic> normalized = {};
+    if (raw is Map) {
+      raw.forEach((key, value) {
+        // normalize values to int when possible (controller expects ints)
+        if (value is int) {
+          normalized[key.toString()] = value;
+        } else if (value is num) {
+          normalized[key.toString()] = value.toInt();
+        } else if (value is String) {
+          normalized[key.toString()] = int.tryParse(value) ?? 0;
+        } else {
+          normalized[key.toString()] = value;
+        }
+      });
+    }
+
     return StatusCountResponseModel(
       status: json['status'] ?? '',
-      data: json['data'] != null
-          ? Map<String, int>.from(
-              (json['data'] as Map).map(
-                (key, value) => MapEntry(key.toString(), value ?? 0),
-              ),
-            )
-          : {},
       message: json['message'],
+      counts: normalized,
     );
   }
 
   Map<String, dynamic> toJson() => {
         "status": status,
-        "data": data,
         "message": message,
+        "counts": counts,
       };
 }

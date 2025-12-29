@@ -103,6 +103,7 @@ class SpClosedListScreen extends StatelessWidget {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          //Text("भेट क्रमांक: ${form["sequence_number"] ?? "-"}"),
                           Text("अधिकारी: ${form['officer_to_meet_name'] ?? '-'}"),
                           Text("पोलीस स्टेशन: ${form['police_station_name'] ?? '-'}"),
                           Text("दिनांक: ${form['date'] ?? ''}"),

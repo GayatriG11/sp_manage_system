@@ -1,0 +1,45 @@
+com.onesignal.flutter.onesignal_flutter-appcompat-1.3.1-0 C:\Users\lenovo\.gradle\caches\transforms-3\043b6b320a8b75a5699841c8cc0ea88b\transformed\appcompat-1.3.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-savedstate-1.2.1-1 C:\Users\lenovo\.gradle\caches\transforms-3\06a10b6a6a452794b62c6271f3c9f52a\transformed\jetified-savedstate-1.2.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-in-app-messages-5.1.35-2 C:\Users\lenovo\.gradle\caches\transforms-3\153b38aed3089ccc3ae83af00f81da75\transformed\jetified-in-app-messages-5.1.35\res
+com.onesignal.flutter.onesignal_flutter-lifecycle-livedata-core-2.7.0-3 C:\Users\lenovo\.gradle\caches\transforms-3\18e4419cc08480b77d1f8d9f8d22075a\transformed\lifecycle-livedata-core-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-window-1.2.0-4 C:\Users\lenovo\.gradle\caches\transforms-3\1edac1f9fa2b7909a183f98ac4e731bf\transformed\jetified-window-1.2.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-core-ktx-1.13.1-5 C:\Users\lenovo\.gradle\caches\transforms-3\1f5e90448eb595c6872d561e338d4472\transformed\jetified-core-ktx-1.13.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-activity-1.8.1-6 C:\Users\lenovo\.gradle\caches\transforms-3\280a5c85d54375c2821a8efdc94ac9a5\transformed\jetified-activity-1.8.1\res
+com.onesignal.flutter.onesignal_flutter-core-runtime-2.2.0-7 C:\Users\lenovo\.gradle\caches\transforms-3\31e7762c203adcd2593f1d48d28350ed\transformed\core-runtime-2.2.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-lifecycle-process-2.7.0-8 C:\Users\lenovo\.gradle\caches\transforms-3\331acd64c22355f3a3e2ed15917ae44e\transformed\jetified-lifecycle-process-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-core-1.13.1-9 C:\Users\lenovo\.gradle\caches\transforms-3\3418e07e760e0cdca475982cffe6047e\transformed\core-1.13.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-firebase-messaging-23.4.0-10 C:\Users\lenovo\.gradle\caches\transforms-3\3c86c324f8344128c62f16fc9b2b533a\transformed\jetified-firebase-messaging-23.4.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-location-5.1.35-11 C:\Users\lenovo\.gradle\caches\transforms-3\4375cdbf3e660cc25571d7b46521824a\transformed\jetified-location-5.1.35\res
+com.onesignal.flutter.onesignal_flutter-jetified-core-5.1.35-12 C:\Users\lenovo\.gradle\caches\transforms-3\482292d5df0250d2207d30a0e2feffc5\transformed\jetified-core-5.1.35\res
+com.onesignal.flutter.onesignal_flutter-jetified-firebase-common-20.4.2-13 C:\Users\lenovo\.gradle\caches\transforms-3\52bf878583d2dc7fb1438d3faf811af3\transformed\jetified-firebase-common-20.4.2\res
+com.onesignal.flutter.onesignal_flutter-jetified-profileinstaller-1.3.1-14 C:\Users\lenovo\.gradle\caches\transforms-3\5380c14f61fb1cb323b5700dea319108\transformed\jetified-profileinstaller-1.3.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-notifications-5.1.35-15 C:\Users\lenovo\.gradle\caches\transforms-3\54b69fe0166244d5fdb8632d9855f336\transformed\jetified-notifications-5.1.35\res
+com.onesignal.flutter.onesignal_flutter-jetified-lifecycle-service-2.7.0-16 C:\Users\lenovo\.gradle\caches\transforms-3\6b5137e52972ec7e21a204ed4a3f647f\transformed\jetified-lifecycle-service-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-core-1.0.0-17 C:\Users\lenovo\.gradle\caches\transforms-3\6fa0f5d797c5c0ad3d7dcc060c603e87\transformed\jetified-core-1.0.0\res
+com.onesignal.flutter.onesignal_flutter-cardview-1.0.0-18 C:\Users\lenovo\.gradle\caches\transforms-3\7315f196a3a80fe557378714d7db9bb7\transformed\cardview-1.0.0\res
+com.onesignal.flutter.onesignal_flutter-sqlite-framework-2.3.0-19 C:\Users\lenovo\.gradle\caches\transforms-3\786649de0c4802d9a5988c5e037f7d84\transformed\sqlite-framework-2.3.0\res
+com.onesignal.flutter.onesignal_flutter-work-runtime-2.8.1-20 C:\Users\lenovo\.gradle\caches\transforms-3\7be68348109899a847acb8df081fd9cb\transformed\work-runtime-2.8.1\res
+com.onesignal.flutter.onesignal_flutter-browser-1.3.0-21 C:\Users\lenovo\.gradle\caches\transforms-3\86cb2a35cf381f0b7e4c69a0d41871b5\transformed\browser-1.3.0\res
+com.onesignal.flutter.onesignal_flutter-lifecycle-viewmodel-2.7.0-22 C:\Users\lenovo\.gradle\caches\transforms-3\8b9817c6361dfa53347b4021c09269b2\transformed\lifecycle-viewmodel-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-appcompat-resources-1.3.1-23 C:\Users\lenovo\.gradle\caches\transforms-3\96855a7643d8113577243b2a445d142f\transformed\jetified-appcompat-resources-1.3.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-annotation-experimental-1.4.0-24 C:\Users\lenovo\.gradle\caches\transforms-3\996bf6fa156a3f3001ec6fa85770830c\transformed\jetified-annotation-experimental-1.4.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-play-services-basement-18.1.0-25 C:\Users\lenovo\.gradle\caches\transforms-3\ae7300fe7ffa1298aa0a227d3be7e440\transformed\jetified-play-services-basement-18.1.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-window-java-1.2.0-26 C:\Users\lenovo\.gradle\caches\transforms-3\b3d81f5a50e8f839c543c6586ebaaaa4\transformed\jetified-window-java-1.2.0\res
+com.onesignal.flutter.onesignal_flutter-room-runtime-2.5.0-27 C:\Users\lenovo\.gradle\caches\transforms-3\c0ea839e5565e7933cc8976067c3185e\transformed\room-runtime-2.5.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-tracing-1.2.0-28 C:\Users\lenovo\.gradle\caches\transforms-3\c1d3cb3cb673aed632ffbbba8d7c9c77\transformed\jetified-tracing-1.2.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-startup-runtime-1.1.1-29 C:\Users\lenovo\.gradle\caches\transforms-3\c48f72f6e5cfc8859ced4efa94c302df\transformed\jetified-startup-runtime-1.1.1\res
+com.onesignal.flutter.onesignal_flutter-lifecycle-livedata-2.7.0-30 C:\Users\lenovo\.gradle\caches\transforms-3\c6ec5b6c3a74e43f04bcb2985ec65ed5\transformed\lifecycle-livedata-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-lifecycle-viewmodel-savedstate-2.7.0-31 C:\Users\lenovo\.gradle\caches\transforms-3\d3fbd3f7cb570b7d3daeb1ec7b175db2\transformed\jetified-lifecycle-viewmodel-savedstate-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-fragment-1.7.1-32 C:\Users\lenovo\.gradle\caches\transforms-3\db5d1b8c7e8cb9e480b3a678a371ec8f\transformed\fragment-1.7.1\res
+com.onesignal.flutter.onesignal_flutter-lifecycle-runtime-2.7.0-33 C:\Users\lenovo\.gradle\caches\transforms-3\df0e7e560e6d666bbb63980ac6ce3247\transformed\lifecycle-runtime-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-sqlite-2.3.0-34 C:\Users\lenovo\.gradle\caches\transforms-3\e96decea806d29986d0162b89683b55e\transformed\sqlite-2.3.0\res
+com.onesignal.flutter.onesignal_flutter-work-runtime-ktx-2.8.1-35 C:\Users\lenovo\.gradle\caches\transforms-3\e99351a7e194bbdb5bd9775f2ac00da8\transformed\work-runtime-ktx-2.8.1\res
+com.onesignal.flutter.onesignal_flutter-jetified-lifecycle-livedata-core-ktx-2.7.0-36 C:\Users\lenovo\.gradle\caches\transforms-3\ef1034ce27329430e25ad0996d554be8\transformed\jetified-lifecycle-livedata-core-ktx-2.7.0\res
+com.onesignal.flutter.onesignal_flutter-jetified-play-services-base-18.0.1-37 C:\Users\lenovo\.gradle\caches\transforms-3\f1442add002d5a9d4bb5196999005872\transformed\jetified-play-services-base-18.0.1\res
+com.onesignal.flutter.onesignal_flutter-main-38 C:\Users\lenovo\AppData\Local\Pub\Cache\hosted\pub.dev\onesignal_flutter-5.3.4\android\src\main\res
+com.onesignal.flutter.onesignal_flutter-release-39 C:\Users\lenovo\AppData\Local\Pub\Cache\hosted\pub.dev\onesignal_flutter-5.3.4\android\src\release\res
+com.onesignal.flutter.onesignal_flutter-pngs-40 C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\onesignal_flutter\generated\res\pngs\release
+com.onesignal.flutter.onesignal_flutter-resValues-41 C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\onesignal_flutter\generated\res\resValues\release
+com.onesignal.flutter.onesignal_flutter-mergeReleaseResources-42 C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\onesignal_flutter\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.onesignal.flutter.onesignal_flutter-mergeReleaseResources-43 C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\onesignal_flutter\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.onesignal.flutter.onesignal_flutter-merged_res-44 C:\Users\lenovo\Desktop\flutter Project\sp_manage_system (1)\sp_manage_system\build\onesignal_flutter\intermediates\merged_res\release
