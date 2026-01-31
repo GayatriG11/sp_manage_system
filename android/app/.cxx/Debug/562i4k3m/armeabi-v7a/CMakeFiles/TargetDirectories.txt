@@ -1,2 +1,0 @@
-C:/Users/lenovo/Desktop/flutter Project/sp_manage_system (1)/sp_manage_system/android/app/.cxx/Debug/562i4k3m/armeabi-v7a/CMakeFiles/edit_cache.dir
-C:/Users/lenovo/Desktop/flutter Project/sp_manage_system (1)/sp_manage_system/android/app/.cxx/Debug/562i4k3m/armeabi-v7a/CMakeFiles/rebuild_cache.dir
